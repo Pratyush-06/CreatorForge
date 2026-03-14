@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 250 84% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 250 84% 60%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 240 4% 5%; /* #0B0B0C very dark gray */
+    --foreground: 210 20% 96%;
+    --card: 240 4% 7%;
+    --card-foreground: 210 20% 96%;
+    --popover: 240 4% 7%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 250 84% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4% 12%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 240 4% 12%;
+    --muted-foreground: 215 16% 55%;
+    --accent: 240 4% 14%;
+    --accent-foreground: 210 20% 96%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 14%;
+    --input: 240 4% 14%;
+    --ring: 250 84% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100vh;
+    background-color: hsl(240, 4%, 5%);
+  }
+}
+
+@layer utilities {
+  /* Typography */
+  .font-display {
+    font-family: var(--font-space-grotesk), sans-serif;
+  }
+
+  /* Gradient text – converted to solid accent for minimal style */
+  .gradient-text {
+    @apply text-violet-400;
+  }
+
+  /* CTA button gradient - converted to solid primary */
+  .gradient-bg {
+    @apply bg-violet-600 hover:bg-violet-700 text-white transition-colors bg-none;
+  }
+
+  /* Subtle gradient border outline - converted to subtle flat border */
+  .gradient-border {
+    @apply border border-foreground/[0.08] bg-transparent;
+  }
+
+  /* Glass surface - removed backdrop blur, using flat dark */
+  .glass {
+    @apply border border-foreground/[0.06] bg-foreground/[0.02];
+  }
+
+  /* Card glass variant - minimal card */
+  .glass-card {
+    @apply rounded-xl border border-foreground/[0.08] bg-foreground/[0.015];
+  }
+
+  /* Horizontal dot-grid pattern - dial back opacity */
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Subtle line-grid pattern */
+  .dashboard-grid {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Section divider glow - removed glow */
+  .section-glow {
+    @apply absolute inset-x-0 h-px bg-foreground/[0.04];
+  }
+
+  /* Status pill */
+  .status-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-foreground/[0.08] bg-foreground/[0.02] px-3 py-1 text-xs font-medium;
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-all duration-150 hover:bg-foreground/[0.04] hover:text-foreground;
+  }
+
+  .nav-item-active {
+    @apply bg-foreground/[0.06] text-foreground;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* Hide scrollbars globally while keeping scroll functionality */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
